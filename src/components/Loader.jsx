@@ -1,68 +1,19 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
 
+// Pure-CSS intro: animates itself out (no JS timers, can never get stuck),
+// and is hidden entirely after the first view in a session (see bootScript).
 export default function Loader() {
-  const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [fadeOut, setFadeOut] = useState(false);
-
-  useEffect(() => {
-    // Simulate loading progress
-    const duration = 1500; // 1.5 seconds
-    const intervalTime = 30;
-    const steps = duration / intervalTime;
-    let currentStep = 0;
-
-    const interval = setInterval(() => {
-      currentStep++;
-      const newProgress = Math.min((currentStep / steps) * 100, 100);
-      setProgress(newProgress);
-
-      if (currentStep >= steps) {
-        clearInterval(interval);
-        // Start fade out animation
-        setFadeOut(true);
-        // Remove from DOM after fade out completes
-        setTimeout(() => setLoading(false), 500);
-      }
-    }, intervalTime);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  if (!loading) return null;
-
   return (
-    <div
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black transition-opacity duration-500 ease-in-out ${
-        fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
-      }`}
-    >
-      <div className="relative flex flex-col items-center">
-        {/* Logo container with a subtle pulse effect */}
-        <div className="relative w-28 h-28 mb-8 overflow-hidden rounded-full animate-pulse shadow-[0_0_40px_rgba(255,255,255,0.1)]">
-          <Image
-            src="/Mylogo.png"
-            alt="Ankush Maurya Logo"
-            fill
-            className="object-cover"
-            priority
-          />
+    <div className="site-loader" aria-hidden="true">
+      <div className="flex flex-col items-center gap-6">
+        <div className="relative size-20 overflow-hidden rounded-full ring-1 ring-tint/10">
+          <Image src="/Mylogo.png" alt="" fill sizes="80px" className="object-cover" preload />
         </div>
-
-        {/* Premium Progress Bar */}
-        <div className="w-64 h-1 bg-gray-800 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-gray-500 via-white to-gray-500 transition-all duration-[30ms] ease-linear"
-            style={{ width: `${progress}%` }}
-          />
+        <div className="h-px w-40 overflow-hidden bg-tint/10">
+          <div className="site-loader-bar h-full w-full origin-left bg-brand" />
         </div>
-        
-        {/* Loading text */}
-        <p className="mt-4 text-xs tracking-[0.2em] text-gray-400 uppercase font-mono">
-          {progress === 100 ? "Ready" : "Loading"}
+        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-muted">
+          Ankush Maurya
         </p>
       </div>
     </div>

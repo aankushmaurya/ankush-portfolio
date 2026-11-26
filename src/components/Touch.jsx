@@ -1,176 +1,171 @@
 "use client";
-import { Mail, Phone, Copy, Check, CheckCircle2, ExternalLink, Send } from "lucide-react";
-import { useState } from "react";
-import { FaLinkedinIn, FaGithub } from "react-icons/fa6";
-import { LuInstagram } from "react-icons/lu";
-import { SiGmail, SiWhatsapp } from "react-icons/si";
 
-const socials = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/mauryaankush",
-    icon: FaLinkedinIn,
-    color: "hover:text-blue-400 hover:bg-blue-400/10 hover:border-blue-400/30",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/mr.unstopable0/",
-    icon: LuInstagram,
-    color: "hover:text-pink-400 hover:bg-pink-400/10 hover:border-pink-400/30",
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/aankushmaurya",
-    icon: FaGithub,
-    color: "hover:text-white hover:bg-white/10 hover:border-white/30",
-  },
-  {
-    label: "Gmail",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=a.mauryaankush@gmail.com",
-    icon: SiGmail,
-    color: "hover:text-red-400 hover:bg-red-400/10 hover:border-red-400/30",
-  },
-];
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Mail, Phone } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
+import { profile } from "@/lib/data";
+import SocialLinks from "./SocialLinks";
+
+async function writeClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  // Fallback for non-secure contexts / older browsers
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(ta);
+  if (!ok) throw new Error("copy failed");
+}
+
+function CopyRow({ icon: Icon, label, value, href, copied, onCopy, children }) {
+  const isCopied = copied === value;
+  return (
+    <div className="group/row flex items-center gap-4 rounded-2xl border border-line bg-bg/40 p-3 pl-4 transition-colors hover:border-line-strong">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint/5 text-brand">
+        <Icon className="size-4" aria-hidden="true" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-mono text-[10px] uppercase tracking-widest text-subtle">{label}</p>
+        <a
+          href={href}
+          className="block truncate text-sm font-medium text-ink transition-colors hover:text-brand sm:text-base"
+        >
+          {value}
+        </a>
+      </div>
+      {children}
+      <button
+        type="button"
+        onClick={() => onCopy(value)}
+        aria-label={`Copy ${label.toLowerCase()} ${value}`}
+        className={`grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300 ${
+          isCopied
+            ? "border-brand bg-brand text-brand-ink"
+            : "border-line-strong text-muted hover:border-tint/30 hover:text-ink"
+        }`}
+      >
+        {isCopied ? <Check className="size-4" /> : <Copy className="size-3.5" />}
+      </button>
+    </div>
+  );
+}
 
 export default function Touch() {
   const [copied, setCopied] = useState("");
+  const [toast, setToast] = useState("");
+  const timer = useRef(null);
 
-  const copyText = (text) => {
-    navigator.clipboard.writeText(text);
-    setCopied(text);
-    setTimeout(() => setCopied(""), 2000);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copy = async (text) => {
+    clearTimeout(timer.current);
+    try {
+      await writeClipboard(text);
+      setCopied(text);
+      setToast("Copied to clipboard");
+    } catch {
+      setCopied("");
+      setToast("Couldn't copy — please copy manually");
+    }
+    timer.current = setTimeout(() => {
+      setCopied("");
+      setToast("");
+    }, 2200);
   };
 
   return (
-    <div className="relative rounded-2xl border border-white/10 bg-linear-to-br from-[#020617] to-[#0a0f1e] p-5 sm:p-6 shadow-xl overflow-hidden">
+    <section aria-labelledby="contact-heading">
+      <div data-reveal className="card overflow-hidden p-6 sm:p-10 lg:p-14">
+        {/* Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 -top-32 -z-10 size-96 rounded-full bg-violet/25 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-24 -z-10 size-96 rounded-full bg-brand/10 blur-[120px]"
+        />
 
-      {/* Background glows */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-20 -right-20 w-52 h-52 bg-pink-500/10 blur-[80px] rounded-full" />
-        <div className="absolute -bottom-16 -left-16 w-44 h-44 bg-blue-500/8 blur-[70px] rounded-full" />
-      </div>
-
-      {/* Header */}
-      <div className="relative text-center mb-6">
-        <p className="text-sm text-gray-400 mb-1">Let&apos;s work together</p>
-        <h2 className="text-3xl font-bold text-pink-500">Get In Touch</h2>
-        <div className="section-accent-line w-20 mx-auto mt-3 rounded-full" />
-        <p className="text-gray-400 text-sm leading-relaxed mt-4 max-w-xs mx-auto">
-          Looking for a developer, have a query, or simply want to connect? I&apos;m always open to new opportunities.
-        </p>
-      </div>
-
-      {/* Contact Cards */}
-      <div className="relative space-y-3 mb-5">
-
-        {/* Email Card */}
-        <div className="contact-card rounded-xl border border-white/8 bg-white/[0.03] p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="p-1.5 rounded-lg bg-pink-500/10 border border-pink-500/20">
-              <Mail size={18} className="text-pink-400" />
-            </div>
-            <h3 className="text-base font-semibold text-gray-100">Email</h3>
-          </div>
-          <div className="space-y-2">
-            {["a.mauryaankush@gmail.com", "ankushmaurya406@gmail.com"].map((email) => (
-              <div
-                key={email}
-                className="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-black/20 border border-white/5 hover:border-white/10 hover:bg-black/30 transition-all duration-200"
-              >
-                <a
-                  href={`mailto:${email}`}
-                  className="text-gray-200 text-sm font-mono truncate flex-1 hover:text-pink-400 transition-colors"
-                >
-                  {email}
-                </a>
-                <button
-                  onClick={() => copyText(email)}
-                  className="btn-press shrink-0 p-1.5 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-all"
-                  title="Copy Email"
-                  aria-label={`Copy ${email}`}
-                >
-                  {copied === email ? (
-                    <CheckCircle2 size={17} className="text-green-400" />
-                  ) : (
-                    <Copy size={17} />
-                  )}
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Phone Card */}
-        <div className="contact-card rounded-xl border border-white/8 bg-white/[0.03] p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="p-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20">
-              <Phone size={18} className="text-orange-400" />
-            </div>
-            <h3 className="text-base font-semibold text-gray-100">Phone</h3>
-          </div>
-          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-black/20 border border-white/5 hover:border-white/10 hover:bg-black/30 transition-all duration-200">
-            <a
-              href="tel:+916393450671"
-              className="text-gray-200 text-sm font-mono tracking-wider hover:text-orange-400 transition-colors"
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
+            <p className="eyebrow">
+              <span className="text-brand">04</span>Contact
+            </p>
+            <h1
+              id="contact-heading"
+              className="mt-4 font-display text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
             >
-              +91 6393450671
-            </a>
-            <div className="flex items-center gap-1.5">
+              Let&apos;s build
+              <br />
+              <em className="font-serif font-normal text-brand">something</em> great.
+            </h1>
+            <p className="mt-6 max-w-md leading-relaxed text-muted">
+              Looking for a developer, have a question, or just want to connect? My inbox is
+              always open.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${profile.emails[0]}`} className="btn btn-primary">
+                <Mail className="size-4" />
+                Say hello
+              </a>
               <a
-                href="https://wa.me/916393450671"
+                href={profile.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press p-1.5 rounded-md text-green-500 hover:bg-green-500/10 transition-all"
-                title="WhatsApp"
-                aria-label="Contact on WhatsApp"
+                className="btn btn-ghost"
               >
-                <SiWhatsapp size={17} />
+                <SiWhatsapp className="size-4 text-[#25d366]" />
+                WhatsApp
               </a>
-              <button
-                onClick={() => copyText("+916393450671")}
-                className="btn-press p-1.5 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-all"
-                title="Copy Number"
-                aria-label="Copy phone number"
-              >
-                {copied === "+916393450671" ? (
-                  <CheckCircle2 size={17} className="text-green-400" />
-                ) : (
-                  <Copy size={17} />
-                )}
-              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 self-end">
+            {profile.emails.map((email, i) => (
+              <CopyRow
+                key={email}
+                icon={Mail}
+                label={i === 0 ? "Email" : "Alt. email"}
+                value={email}
+                href={`mailto:${email}`}
+                copied={copied}
+                onCopy={copy}
+              />
+            ))}
+            <CopyRow
+              icon={Phone}
+              label="Phone"
+              value={profile.phone.display}
+              href={`tel:${profile.phone.raw}`}
+              copied={copied}
+              onCopy={copy}
+            />
+            <div className="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-line-strong px-4 py-3">
+              <span className="text-sm text-muted">Find me on</span>
+              <SocialLinks />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="relative section-accent-line mb-5" />
-
-      {/* Social Links */}
-      <div className="relative">
-        <p className="text-center text-xs text-gray-500 mb-3 uppercase tracking-widest">Find me on</p>
-        <div className="flex justify-center gap-3 flex-wrap">
-          {socials.map(({ label, href, icon: Icon, color }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
-              className={`btn-press flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/5 text-gray-400 text-sm font-medium transition-all duration-250 ${color}`}
-            >
-              <Icon size={15} />
-              <span className="hidden sm:inline">{label}</span>
-            </a>
-          ))}
-        </div>
+      {/* Toast */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-line-strong bg-surface-2/90 px-5 py-2.5 text-sm shadow-2xl backdrop-blur-md transition-all duration-500 ${
+          toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+      >
+        {toast}
       </div>
-
-      {/* Footer */}
-      <p className="relative text-center text-[10px] font-mono tracking-widest text-gray-600 mt-6">
-        © 2025–2026 · Ankush Maurya · All rights reserved
-      </p>
-    </div>
+    </section>
   );
 }

@@ -5,8 +5,8 @@ export default function manifest() {
     description: 'Ankush Maurya – Full Stack Developer from Lucknow specializing in MERN stack, Next.js & scalable backend systems.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#000000',
-    theme_color: '#000000',
+    background_color: "#08080a",
+    theme_color: "#08080a",
     icons: [
       {
         src: '/icon-192x192.png',

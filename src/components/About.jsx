@@ -1,164 +1,178 @@
 "use client";
 
-import { FiFolder } from "react-icons/fi";
-import { BsPlayFill } from "react-icons/bs";
-import { X, Minus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Play, RotateCcw, X, TerminalSquare } from "lucide-react";
+import { aboutOutput, profile } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
 
-export default function AboutMeCode() {
-  const fullOutput = ` Hey, this is Ankush 👋
+// Syntax-highlighted source, one array entry per line.
+const K = ({ children }) => <span className="text-violet-300">{children}</span>; // keyword
+const C = ({ children }) => <span className="text-sky-300">{children}</span>; // class
+const F = ({ children }) => <span className="text-amber-200">{children}</span>; // function
+const S = ({ children }) => <span className="text-brand">{children}</span>; // string
+const B = ({ children }) => <span className="text-rose-300">{children}</span>; // builtin
+const M = ({ children }) => <span className="text-subtle italic">{children}</span>; // comment
 
-Location: Lucknow, India
-Role: Full-Stack Developer
+const CODE = [
+  <M key="c"># about_me.py — press Run ▸</M>,
+  <><K>class</K> <C>Developer</C>:</>,
+  <>    <K>def</K> <F>__init__</F>(self):</>,
+  <>        self.name = <S>&quot;Ankush&quot;</S></>,
+  <>        self.location = <S>&quot;Lucknow, India&quot;</S></>,
+  <>        self.role = <S>&quot;Full-Stack Developer&quot;</S></>,
+  <>        self.status = <S>&quot;open_to_work&quot;</S></>,
+  "",
+  <>    <K>def</K> <F>display_profile</F>(self):</>,
+  <>        <B>print</B>(<S>f&quot;Hey, this is {"{"}self.name{"}"} 👋&quot;</S>)</>,
+  <>        <B>print</B>(self.location, self.role)</>,
+  "",
+  <>me = <C>Developer</C>()</>,
+  <>me.<F>display_profile</F>()</>,
+];
 
-I enjoy building scalable backend systems
-and crafting smooth, responsive frontends.
+const TYPE_SPEED = 18; // ms per character
+const COMPILE_TIME = 900;
 
-I believe clean architecture, performance,
-and reliability define great software.
+export default function About() {
+  // idle → compiling → typing → done
+  const [phase, setPhase] = useState("idle");
+  const [chars, setChars] = useState(0);
+  const timers = useRef([]);
 
-Status: Open to exciting opportunities `;
+  const clearTimers = () => {
+    timers.current.forEach((t) => {
+      clearTimeout(t);
+      clearInterval(t);
+    });
+    timers.current = [];
+  };
 
-  const [output, setOutput] = useState("");
-  const [running, setRunning] = useState(false);
-  const [compiling, setCompiling] = useState(false);
-  const [showOutput, setShowOutput] = useState(false);
+  useEffect(() => clearTimers, []);
 
-  useEffect(() => {
-    if (!running) return;
-
-    setOutput("");
-    setShowOutput(true);
-    setCompiling(true);
-
-    let interval;
-
-    const compileTimeout = setTimeout(() => {
-      setCompiling(false);
-
-      let index = 0;
-      interval = setInterval(() => {
-        setOutput((prev) => prev + fullOutput[index]);
-        index++;
-
-        if (index >= fullOutput.length) {
-          clearInterval(interval);
-          setRunning(false);
+  const run = () => {
+    clearTimers();
+    setChars(0);
+    setPhase("compiling");
+    const t = setTimeout(() => {
+      setPhase("typing");
+      let n = 0;
+      const iv = setInterval(() => {
+        n += 1;
+        setChars(n);
+        if (n >= aboutOutput.length) {
+          clearInterval(iv);
+          setPhase("done");
         }
-      }, 22);
-    }, 1200);
+      }, TYPE_SPEED);
+      timers.current.push(iv);
+    }, COMPILE_TIME);
+    timers.current.push(t);
+  };
 
-    return () => {
-      clearTimeout(compileTimeout);
-      if (interval) clearInterval(interval);
-    };
-  }, [running]);
+  const close = () => {
+    clearTimers();
+    setPhase("idle");
+    setChars(0);
+  };
+
+  const busy = phase === "compiling" || phase === "typing";
+  const open = phase !== "idle";
 
   return (
-    <div className="flex justify-center px-2">
-      <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-xl bg-[#0d111a]">
-        {/* HEADER */}
-        <div
-          className="flex items-center justify-between px-6 py-3
-          bg-linear-to-br from-[#020617] via-[#050b1d] to-black
-          border-b border-white/10"
-        >
-          <div className="flex items-center gap-3">
-            <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-            <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-            <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
+    <section aria-labelledby="about-heading">
+      <SectionHeading
+        id="about-heading"
+        index="01"
+        eyebrow="About"
+        title="A little"
+        accent="about me."
+        description="A frontend dev masters the UI, a backend dev masters the logic, and a full-stack dev learns to balance both — sometimes imperfectly. 😉"
+      />
 
-            <div className="flex items-center gap-2 text-sm text-white font-medium">
-              <FiFolder className="text-yellow-300" />
-              About_Me.py
+      <div data-reveal className="card force-dark overflow-hidden p-0">
+        {/* Title bar */}
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-2/60 px-4 py-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="flex gap-1.5" aria-hidden="true">
+              <span className="size-3 rounded-full bg-[#ff5f57]" />
+              <span className="size-3 rounded-full bg-[#febc2e]" />
+              <span className="size-3 rounded-full bg-[#28c840]" />
+            </div>
+            <div className="flex min-w-0 items-center gap-2 rounded-lg border border-line bg-bg/60 px-3 py-1 font-mono text-xs text-muted">
+              <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+              <span className="truncate">about_me.py</span>
             </div>
           </div>
 
           <button
-            onClick={() => setRunning(true)}
-            disabled={running}
-            className="flex items-center gap-1 px-4 py-1.5
-              border border-white/20 rounded-lg text-sm text-white
-              hover:bg-white hover:text-black transition disabled:opacity-50"
+            type="button"
+            onClick={run}
+            disabled={busy}
+            className="btn btn-primary h-8 px-3.5 text-xs disabled:cursor-wait disabled:opacity-60"
           >
-            <BsPlayFill />
-            {running ? "RUNNING..." : "RUN"}
+            {phase === "done" ? <RotateCcw className="size-3.5" /> : <Play className="size-3.5 fill-current" />}
+            {busy ? "Running…" : phase === "done" ? "Run again" : "Run"}
           </button>
         </div>
 
-        {/* BODY */}
-        <div className="flex flex-col md:flex-row min-h-[420px]">
-          {/* CODE PANEL */}
-          <div
-            className={`transition-all duration-300 ${
-              showOutput ? "md:w-1/2 w-full" : "w-full"
-            }`}
-          >
-            <pre className="h-full p-8 text-sm md:text-[15px] font-mono leading-relaxed bg-[#0d111a] text-[#adbac7] overflow-x-auto">
-              <span className="text-purple-400">class</span>{" "}
-              <span className="text-cyan-300">Freelancer</span>:{"\n"}{" "}
-              <span className="text-purple-400">def</span>{" "}
-              <span className="text-yellow-300">__init__</span>(self):
-              {"\n"}    self.name ={" "}
-              <span className="text-green-400">"Ankush"</span>
-              {"\n"}    self.location ={" "}
-              <span className="text-green-400">"Lucknow, India"</span>
-              {"\n"}    self.role ={" "}
-              <span className="text-green-400">"Full-Stack Developer"</span>
-              {"\n\n"}    <span className="text-purple-400">def</span>{" "}
-              <span className="text-yellow-300">display_profile</span>(self):
-              {"\n"}        <span className="text-blue-400">print</span>(
-              <span className="text-green-400">f"Hey, this is Ankush"</span>)
-              {"\n"}        <span className="text-blue-400">print</span>(
-              self.location)
-              {"\n"}        <span className="text-blue-400">print</span>(
-              self.role)
-              {"\n\n"}freelancer ={" "}
-              <span className="text-cyan-300">Freelancer</span>()
-              {"\n"}freelancer.
-              <span className="text-yellow-300">display_profile</span>()
-            </pre>
-          </div>
+        <div className={`grid transition-all duration-500 ${open ? "md:grid-cols-2" : "grid-cols-1"}`}>
+          {/* Code */}
+          <pre className="overflow-x-auto py-6 font-mono text-[13px] leading-7 text-[#c9d1d9] sm:text-sm">
+            <code>
+              {CODE.map((line, i) => (
+                <span key={i} className="flex">
+                  <span className="w-12 shrink-0 select-none pr-4 text-right text-subtle/70">
+                    {i + 1}
+                  </span>
+                  <span className="whitespace-pre pr-6">{line || " "}</span>
+                </span>
+              ))}
+            </code>
+          </pre>
 
-          {/* OUTPUT PANEL */}
-          {showOutput && (
-            <div className="w-full md:w-1/2 border-t md:border-t-0 md:border-l border-white/10 bg-[#0b1220] flex flex-col">
-              {/* OUTPUT HEADER */}
-              <div className="flex justify-between items-center px-4 py-3 border-b border-white/10 text-xs text-gray-400">
-                <span>Console</span>
-
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => setShowOutput(false)}
-                    className="hover:text-white"
-                    title="Minimize"
-                  >
-                    <Minus size={14} />
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowOutput(false);
-                      setOutput("");
-                      setCompiling(false);
-                      setRunning(false);
-                    }}
-                    className="hover:text-white"
-                    title="Close"
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
+          {/* Console */}
+          {open && (
+            <div className="flex flex-col border-t border-line bg-black/40 md:border-l md:border-t-0">
+              <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+                <span className="flex items-center gap-2 font-mono text-xs text-muted">
+                  <TerminalSquare className="size-3.5" aria-hidden="true" />
+                  Console
+                </span>
+                <button
+                  type="button"
+                  onClick={close}
+                  className="rounded-md p-1 text-muted transition hover:bg-white/10 hover:text-ink"
+                  aria-label="Close console"
+                >
+                  <X className="size-3.5" />
+                </button>
               </div>
-
-              <div className="flex-1 p-6 overflow-auto">
-                <pre className="text-sm font-mono text-green-400 whitespace-pre-wrap">
-                  {compiling ? "Compiling program...\n\n" : output || "No output yet."}
+              <div className="flex-1 p-5 sm:p-6" aria-live="polite">
+                <p className="mb-3 font-mono text-xs text-subtle">
+                  $ python about_me.py
+                </p>
+                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-ink/90 sm:text-sm">
+                  {phase === "compiling" ? (
+                    <span className="text-muted">Compiling…</span>
+                  ) : (
+                    aboutOutput.slice(0, chars)
+                  )}
+                  {phase !== "done" && <span className="caret" aria-hidden="true" />}
                 </pre>
+                {phase === "done" && (
+                  <p className="mt-4 font-mono text-xs text-brand">
+                    ✓ Process finished with exit code 0
+                  </p>
+                )}
               </div>
             </div>
           )}
         </div>
       </div>
-    </div>
+
+      <p className="sr-only">
+        {profile.name} is a {profile.role} based in {profile.location}.
+      </p>
+    </section>
   );
 }
