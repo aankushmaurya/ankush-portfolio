@@ -12,9 +12,9 @@ export default function Intro() {
     <section aria-labelledby="intro-heading" className="relative pt-32 sm:pt-40">
       <div className="grid-lines pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8">
         {/* Copy */}
-        <div>
+        <div className="min-w-0">
           {profile.available && (
             <p className="enter chip mb-7 w-fit" style={{ "--d": 0 }}>
               <span className="pulse-dot" aria-hidden="true" />

@@ -43,9 +43,20 @@ export default function ScrollEffects() {
     );
     const observeAll = () => pending().forEach((el) => io.observe(el));
     observeAll();
-    const mo = new MutationObserver(observeAll);
+    // Batch DOM mutations into one query per frame (e.g. the typing console
+    // mutates the DOM every few ms — no need to rescan the page each time).
+    let raf = 0;
+    const schedule = () => {
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          observeAll();
+        });
+    };
+    const mo = new MutationObserver(schedule);
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
+      cancelAnimationFrame(raf);
       mo.disconnect();
       io.disconnect();
     };

@@ -27,15 +27,15 @@ async function writeClipboard(text) {
 function CopyRow({ icon: Icon, label, value, href, copied, onCopy, children }) {
   const isCopied = copied === value;
   return (
-    <div className="group/row flex items-center gap-4 rounded-2xl border border-line bg-bg/40 p-3 pl-4 transition-colors hover:border-line-strong">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint/5 text-brand">
+    <div className="group/row flex items-center gap-3 rounded-2xl border border-line bg-bg/40 p-3 transition-colors hover:border-line-strong sm:gap-4 sm:pl-4">
+      <span className="hidden size-10 shrink-0 place-items-center rounded-xl bg-tint/5 text-brand min-[380px]:grid">
         <Icon className="size-4" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-mono text-[10px] uppercase tracking-widest text-subtle">{label}</p>
         <a
           href={href}
-          className="block truncate text-sm font-medium text-ink transition-colors hover:text-brand sm:text-base"
+          className="block text-sm font-medium text-ink wrap-anywhere transition-colors hover:text-brand sm:text-base"
         >
           {value}
         </a>
@@ -82,7 +82,7 @@ export default function Touch() {
 
   return (
     <section aria-labelledby="contact-heading">
-      <div data-reveal className="card overflow-hidden p-6 sm:p-10 lg:p-14">
+      <div data-reveal className="card overflow-hidden p-5 sm:p-10 lg:p-14">
         {/* Glow */}
         <div
           aria-hidden="true"
@@ -93,14 +93,14 @@ export default function Touch() {
           className="pointer-events-none absolute -bottom-40 -left-24 -z-10 size-96 rounded-full bg-brand/10 blur-[120px]"
         />
 
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-          <div>
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0">
             <p className="eyebrow">
               <span className="text-brand">04</span>Contact
             </p>
             <h1
               id="contact-heading"
-              className="mt-4 font-display text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
+              className="mt-4 font-display text-[clamp(2.5rem,11vw,3rem)] font-bold leading-[0.95] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
             >
               Let&apos;s build
               <br />
@@ -111,7 +111,7 @@ export default function Touch() {
               always open.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 max-[379px]:[&>a]:flex-1">
               <a href={`mailto:${profile.emails[0]}`} className="btn btn-primary">
                 <Mail className="size-4" />
                 Say hello
@@ -128,7 +128,7 @@ export default function Touch() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 self-end">
+          <div className="flex min-w-0 flex-col gap-3 lg:self-end">
             {profile.emails.map((email, i) => (
               <CopyRow
                 key={email}
@@ -148,9 +148,9 @@ export default function Touch() {
               copied={copied}
               onCopy={copy}
             />
-            <div className="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-line-strong px-4 py-3">
+            <div className="mt-3 flex flex-col items-start gap-3 rounded-2xl border border-dashed border-line-strong px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-sm text-muted">Find me on</span>
-              <SocialLinks />
+              <SocialLinks className="flex-wrap gap-2" />
             </div>
           </div>
         </div>
@@ -160,7 +160,7 @@ export default function Touch() {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-line-strong bg-surface-2/90 px-5 py-2.5 text-sm shadow-2xl backdrop-blur-md transition-all duration-500 ${
+        className={`fixed bottom-6 left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full text-center border border-line-strong bg-surface-2/90 px-5 py-2.5 text-sm shadow-2xl backdrop-blur-md transition-all duration-500 ${
           toast ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >

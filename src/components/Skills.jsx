@@ -14,7 +14,7 @@ export default function Skills() {
         description="The languages, frameworks and tools I reach for to take an idea from blank file to production."
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {skillGroups.map((group, gi) => (
           <article
             key={group.title}

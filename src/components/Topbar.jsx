@@ -39,7 +39,7 @@ export default function TopBar() {
         aria-label="Primary"
         className={`mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border py-2 pl-2 pr-2 transition-all duration-500 ${
           scrolled || open
-            ? "border-line-strong bg-bg/70 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            ? "border-line-strong bg-bg/70 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-md sm:backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >

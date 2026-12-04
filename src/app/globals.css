@@ -108,6 +108,9 @@ html.light {
 
   body {
     @apply bg-bg text-ink font-sans antialiased;
+    /* Safety net: decorative glows/overhangs never cause sideways scrolling
+       on phones. "clip" (unlike "hidden") keeps position: sticky working. */
+    overflow-x: clip;
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
   }
@@ -142,6 +145,10 @@ html.light {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Own compositor layer: the full-screen gradient + grain is painted once
+     instead of being repainted on every scroll frame. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
   background:
     radial-gradient(60rem 40rem at 85% -10%, var(--glow-violet), transparent 60%),
     radial-gradient(50rem 35rem at -10% 20%, var(--glow-brand), transparent 60%),
@@ -393,6 +400,19 @@ html:not(.loader-seen) .enter {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* Touch devices / small screens: animating blur() on many elements is the
+   main cause of scroll jank on phones — use opacity + transform only
+   (both run on the GPU compositor). */
+@media (hover: none), (max-width: 767px) {
+  .js [data-reveal] {
+    filter: none;
+    transform: translateY(20px);
+    transition-property: opacity, transform;
+    transition-duration: 0.7s;
+  }
+  .js [data-reveal].is-visible { transform: none; }
 }
 
 /* Hero entrance — plays on load, no JS needed */

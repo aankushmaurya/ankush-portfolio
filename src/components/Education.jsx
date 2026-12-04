@@ -5,7 +5,7 @@ import { education } from "@/lib/data";
 export default function Education() {
   return (
     <section aria-labelledby="education-heading">
-      <div data-reveal className="card grid gap-8 p-6 sm:p-8 md:grid-cols-[auto_1fr_auto] md:items-center">
+      <div data-reveal className="card grid grid-cols-1 gap-6 p-6 sm:gap-8 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
         <div className="relative size-20 overflow-hidden rounded-2xl ring-1 ring-line-strong">
           <Image
             src={education.logo}

@@ -27,7 +27,7 @@ export default function Projects() {
       <ul className="space-y-6">
         {projects.map((p, i) => (
           <li key={p.id} data-reveal>
-            <article className="card group grid overflow-hidden p-3 sm:p-4 lg:grid-cols-[1.15fr_1fr]">
+            <article className="card group grid grid-cols-1 overflow-hidden p-3 sm:p-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
               {/* Screenshot in a browser frame */}
               <a
                 href={p.liveLink}
@@ -61,7 +61,7 @@ export default function Projects() {
               </a>
 
               {/* Details */}
-              <div className="flex flex-col p-5 sm:p-8">
+              <div className="flex min-w-0 flex-col p-4 sm:p-8">
                 <div className="flex items-center justify-between gap-4">
                   <span className="font-mono text-sm text-brand">/{p.id}</span>
                   <span className="chip py-1 text-xs text-muted">{p.tag}</span>

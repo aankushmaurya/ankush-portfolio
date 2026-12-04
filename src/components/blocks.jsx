@@ -99,7 +99,7 @@ export function Services() {
   return (
     <section aria-label="What I do">
       <BlockHeading eyebrow="What I do" title="Services I" accent="offer." />
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {services.map((s, i) => {
           const Icon = LUCIDE[s.icon];
           return (
@@ -134,7 +134,7 @@ export function FeaturedProjects() {
         accent="shipped."
         action={<TextLink href="/projects">All project details</TextLink>}
       />
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {projects.map((p, i) => (
           <li key={p.id} data-reveal style={{ "--d": i }}>
             <a
@@ -185,7 +185,7 @@ export function FeaturedProjects() {
 export function StackSnapshot() {
   const core = ["MongoDB", "Express.js", "React", "Node.js", "Next.js", "TypeScript"];
   return (
-    <section aria-label="Core stack" data-reveal className="card grid gap-8 p-6 sm:p-10 md:grid-cols-[1fr_1.3fr] md:items-center">
+    <section aria-label="Core stack" data-reveal className="card grid grid-cols-1 gap-8 p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-center">
       <div>
         <p className="eyebrow">Core stack</p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
@@ -210,7 +210,7 @@ export function StackSnapshot() {
               className="group/tile flex flex-col items-center gap-3 rounded-2xl border border-line bg-bg/40 px-3 py-5 transition-colors hover:border-[color-mix(in_oklab,var(--c)_40%,transparent)]"
             >
               <Icon className="size-7 text-muted transition-colors duration-300 group-hover/tile:text-(--c)" aria-hidden="true" />
-              <span className="text-sm font-medium">{name}</span>
+              <span className="text-center text-sm font-medium wrap-anywhere">{name}</span>
             </li>
           );
         })}
@@ -224,7 +224,7 @@ export function Process() {
   return (
     <section aria-label="How I work">
       <BlockHeading eyebrow="How I work" title="From idea to" accent="launch." />
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {process.map((step, i) => (
           <li key={step.title} data-reveal style={{ "--d": i }} className="card relative p-6">
             <span className="font-display text-5xl font-bold text-tint/[0.06]">
@@ -242,7 +242,7 @@ export function Process() {
 /* ── Quick facts + bio (About) ────────────────────────────────────── */
 export function Story() {
   return (
-    <section aria-label="My story" className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+    <section aria-label="My story" className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <div data-reveal className="card p-6 sm:p-10">
         <p className="eyebrow">My story</p>
         <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
@@ -271,7 +271,7 @@ export function Story() {
           {quickFacts.map((f) => (
             <div key={f.label} className="flex items-baseline justify-between gap-4 py-3.5">
               <dt className="font-mono text-xs uppercase tracking-wider text-subtle">{f.label}</dt>
-              <dd className="text-right text-sm font-medium">
+              <dd className="min-w-0 text-right text-sm font-medium wrap-break-word">
                 {f.label === "Status" ? (
                   <span className="inline-flex items-center gap-2">
                     <span className="pulse-dot" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function Values() {
   return (
     <section aria-label="What I value">
       <BlockHeading eyebrow="Principles" title="What I" accent="value." />
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {values.map((v, i) => {
           const Icon = LUCIDE[v.icon];
           return (
@@ -315,7 +315,7 @@ export function Workflow() {
   return (
     <section aria-label="Toolbelt by workflow">
       <BlockHeading eyebrow="In practice" title="Tools across the" accent="workflow." />
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {workflow.map((w, i) => {
           const Icon = LUCIDE[w.icon];
           return (
@@ -343,7 +343,7 @@ export function ProjectPromises() {
   return (
     <section aria-label="What every project gets">
       <BlockHeading eyebrow="Standards" title="Every project," accent="every time." />
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {projectPromises.map((p, i) => {
           const Icon = LUCIDE[p.icon];
           return (
@@ -369,7 +369,7 @@ export function GithubBand() {
       data-reveal
       className="card flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8"
     >
-      <div className="flex items-center gap-5">
+      <div className="flex min-w-0 items-center gap-4 sm:gap-5">
         <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-line-strong bg-tint/[0.03]">
           <GitHub className="size-6" aria-hidden="true" />
         </span>

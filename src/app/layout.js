@@ -11,11 +11,8 @@ import TopBar from "@/components/Topbar";
 import Footer from "@/components/Footer";
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#08080a" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
-  ],
-  colorScheme: "dark light",
+  themeColor: "#08080a",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -75,7 +72,7 @@ export const metadata = {
   openGraph: {
     title: "Ankush Maurya | Full Stack Developer Lucknow",
     description:
-      "Ankush Maurya – Full Stack Developer from Lucknow specializing in MERN stack, Next.js & scalable backend systems. View live projects and hire for freelance work.",
+      "Ankush Maurya  Full Stack Developer from Lucknow specializing in MERN stack, Next.js & scalable backend systems. View live projects and hire for freelance work.",
     url: "https://ankushmaurya.vercel.app",
     siteName: "Ankush Maurya Portfolio",
     images: [
@@ -83,7 +80,7 @@ export const metadata = {
         url: "/Mylogo.png",
         width: 1200,
         height: 630,
-        alt: "Ankush Maurya – Full Stack Developer Lucknow",
+        alt: "Ankush Maurya  Full Stack Developer Lucknow",
       },
     ],
     type: "website",
@@ -170,10 +167,9 @@ const jsonLd = {
   ],
 };
 
-// Runs before paint: applies the saved theme (no flash of the wrong theme),
-// enables reveal animations only when JS is available, and skips the intro
-// loader after the first view in a session.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme')||'dark';var r=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;d.classList.remove('dark','light');d.classList.add(r);d.style.colorScheme=r}catch(e){}try{if(sessionStorage.getItem('seen-loader'))d.classList.add('loader-seen');else sessionStorage.setItem('seen-loader','1')}catch(e){}})();`;
+// Runs before paint: enables reveal animations only when JS is available,
+// and skips the intro loader after the first view in a session.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('seen-loader'))d.classList.add('loader-seen');else sessionStorage.setItem('seen-loader','1')}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
